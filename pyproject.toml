@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clear-asr"
+version = "0.1.0"
+description = "Hindi-English code-switched ASR: Whisper + descriptive prompting + LLM rescoring (CLEAR replication)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "transformers>=4.46,<6",
+    "huggingface_hub>=0.24",
+    "soundfile>=0.12",
+    "numpy>=1.24",
+    "indic-transliteration>=2.3",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+app = ["gradio>=4.44"]
+fast = ["faster-whisper>=1.0"]
+vad = ["silero-vad>=5.1"]
+train = ["accelerate>=0.26", "pandas"]
+dev = ["pytest>=8"]
+all = ["clear-asr[app,fast,vad,train,dev]"]
+
+[project.scripts]
+clear-train = "clear_asr.train:main"
+clear-eval = "clear_asr.evaluate:main"
+clear-transcribe = "clear_asr.cli:main"
+clear-app = "clear_asr.app:main"
+
+[tool.setuptools.packages.find]
+include = ["clear_asr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: loads Whisper models (run with -m slow)"]
+addopts = "-m 'not slow'"

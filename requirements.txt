@@ -1,0 +1,13 @@
+# Serving dependencies (Docker image and Hugging Face Space). Versions are the ones the tests ran with.
+torch>=2.4
+torchaudio>=2.4
+transformers==5.3.0
+huggingface_hub>=0.24
+accelerate==1.13.0
+soundfile==0.13.1
+numpy>=1.24,<3
+indic-transliteration==2.3.82
+tqdm
+gradio==6.32.0
+faster-whisper==1.2.1
+silero-vad==6.3
