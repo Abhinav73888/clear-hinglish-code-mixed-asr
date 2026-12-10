@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clear-asr"
-version = "0.1.0"
+version = "0.2.0"
 description = "Hindi-English code-switched ASR: Whisper + descriptive prompting + LLM rescoring (CLEAR replication)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,21 +21,26 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
 app = ["gradio>=4.44"]
 fast = ["faster-whisper>=1.0"]
 vad = ["silero-vad>=5.1"]
 train = ["accelerate>=0.26", "pandas"]
-dev = ["pytest>=8"]
-all = ["clear-asr[app,fast,vad,train,dev]"]
+dev = ["pytest>=8", "httpx>=0.27"]
+all = ["clear-asr[server,app,fast,vad,train,dev]"]
 
 [project.scripts]
 clear-train = "clear_asr.train:main"
 clear-eval = "clear_asr.evaluate:main"
 clear-transcribe = "clear_asr.cli:main"
 clear-app = "clear_asr.app:main"
+clear-server = "clear_asr.server:main"
 
 [tool.setuptools.packages.find]
 include = ["clear_asr*"]
+
+[tool.setuptools.package-data]
+clear_asr = ["web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

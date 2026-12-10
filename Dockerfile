@@ -17,10 +17,10 @@ RUN pip install --no-cache-dir --no-deps .
 RUN useradd -m -u 1000 app && mkdir -p /data && chown app /data
 USER app
 ENV HF_HOME=/data/hf \
-    GRADIO_SERVER_NAME=0.0.0.0 \
-    GRADIO_SERVER_PORT=7860 \
+    CLEAR_HOST=0.0.0.0 \
+    CLEAR_PORT=7860 \
     CLEAR_MODEL=openai/whisper-small \
     CLEAR_MAX_AUDIO_S=600
 EXPOSE 7860
-HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:7860/')"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:7860/api/health')"
 CMD ["python", "app.py"]

@@ -8,3 +8,4 @@ results/
 models/
 *_ckpt/
 .gradio/
+.DS_Store

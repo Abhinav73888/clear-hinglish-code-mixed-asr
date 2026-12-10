@@ -8,6 +8,9 @@ soundfile==0.13.1
 numpy>=1.24,<3
 indic-transliteration==2.3.82
 tqdm
+fastapi==0.165.0
+uvicorn==0.37.0
+python-multipart==0.0.20
 gradio==6.32.0
 faster-whisper==1.2.1
 silero-vad==6.3

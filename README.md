@@ -3,9 +3,8 @@ title: CLEAR Hindi-English ASR
 emoji: 🎙️
 colorFrom: indigo
 colorTo: green
-sdk: gradio
-sdk_version: 6.32.0
-app_file: app.py
+sdk: docker
+app_port: 7860
 pinned: false
 ---
 
@@ -19,7 +18,9 @@ dataset, packaged so it can be trained, evaluated and deployed.
   `Whisper log-prob + λ · LLM log-prob + γ · words`, with λ and γ tuned on a dev set.
 * **Metrics**: S-WER (strict), P-WER (punctuation-insensitive), T-WER (Latin and Devanagari spellings of the
   same word count as equal).
-* **Serving**: Gradio app (upload or record audio → transcript, timestamps, `.srt`), CLI, Docker, Hugging Face Spaces.
+* **App**: a web app (upload or record → live transcript, waveform player synced to the text, inline
+  corrections, TXT/SRT/VTT/JSON export, history), installable as a desktop or phone app; plus a REST API, a CLI,
+  Docker and Hugging Face Spaces.
 
 > The YAML block at the top of this file configures the Hugging Face Space; GitHub shows it as a table.
 
@@ -40,12 +41,49 @@ Fill in after training (`results/results.json`). MUCS test set, all segments:
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[all]"
-python app.py                                   # http://127.0.0.1:7860
+clear-server --open                             # the app, at http://127.0.0.1:7860
 clear-transcribe talk.mp3 --model <model> --srt talk.srt
 ```
 
+On a Mac you can also double-click `scripts/CLEAR.command` in Finder: it creates the environment on first run,
+starts the server and opens the app.
+
 Without a fine-tuned model the app uses `openai/whisper-small`, which is **not** trained on code-mixed speech.
-Point it to your model with `CLEAR_MODEL=<hub id or folder> python app.py`.
+Point it to your model with `CLEAR_MODEL=<hub id or folder> clear-server --open` (or `--model <...>`).
+
+## The app
+
+1. **Add audio**: drop a file anywhere on the page, browse for one, or press the red button to record.
+   The browser converts the audio to 16 kHz mono before upload, so even a large video sends only a few MB.
+   Formats the browser cannot decode are sent as they are and converted on the server with ffmpeg.
+2. **Pick a mode**: *Fast* (default) or *Accurate* (N-best + LLM rescoring; slower, needs the transformers
+   back-end). *Advanced* holds the beam size and the context prompt, pre-filled from the model's `clear_config.json`.
+3. **Transcribe** (or ⌘/Ctrl + Enter). Segments appear as they are decoded; you can cancel at any time.
+4. **Review**: the waveform player highlights the segment being spoken. Click a timestamp or the waveform to
+   jump, Space to play or pause, and click any text to correct it. Copy, or download TXT, SRT, VTT or JSON.
+5. **History** (left sidebar) keeps every transcript, with your corrections, in this browser's local storage.
+   Audio is never stored: the server deletes the upload as soon as it is decoded and drops the samples when the
+   job ends.
+
+**Install it as an app**: in Chrome or Edge, click the install icon at the right of the address bar
+(on a phone: *Add to Home screen*). It then opens in its own window like a native app.
+
+**Microphone**: browsers allow recording only on `localhost` or HTTPS. When serving to other machines
+(`--host 0.0.0.0`), put it behind HTTPS (a Hugging Face Space already is) or use file upload.
+
+### REST API
+
+Interactive docs at `/api/docs`.
+
+```bash
+curl -F file=@talk.mp3 -F accurate=false http://127.0.0.1:7860/api/transcriptions   # → {"id": "...", ...}
+curl http://127.0.0.1:7860/api/transcriptions/<id>          # status, progress, segments, result
+curl http://127.0.0.1:7860/api/transcriptions/<id>/srt      # txt | srt | vtt | json
+curl -X DELETE http://127.0.0.1:7860/api/transcriptions/<id>  # cancel
+```
+
+One model is shared by all users and jobs run one at a time on a worker thread (up to 16 waiting); the
+server keeps the 50 most recent results in memory. The older Gradio demo is still available as `clear-app`.
 
 ## Workflow
 
@@ -73,7 +111,7 @@ clear-eval --data-root /content --model models/whisper_small_fe_prompt --name CL
 ### 3. Speed up for serving (optional)
 ```bash
 scripts/convert_ct2.sh models/whisper_small_fe_prompt        # → models/whisper_small_fe_prompt-ct2
-CLEAR_MODEL=models/whisper_small_fe_prompt-ct2 python app.py  # faster-whisper back-end, ~4x faster
+CLEAR_MODEL=models/whisper_small_fe_prompt-ct2 clear-server   # faster-whisper back-end, ~4x faster
 ```
 The faster-whisper back-end has no N-best output, so accurate mode is only available with the transformers
 back-end.
@@ -88,8 +126,8 @@ trained on it public.**
 
 ### 5. Deploy
 
-**Hugging Face Spaces (simplest).** Create a Gradio Space and push this repository to it. The Space reads the
-header of this README, installs `requirements.txt` and `packages.txt` (ffmpeg), and runs `app.py`. In the
+**Hugging Face Spaces (simplest).** Create a *Docker* Space and push this repository to it. The Space reads the
+header of this README and builds the `Dockerfile`, which serves the app on port 7860. In the
 Space settings set the variable `CLEAR_MODEL=<user>/<model>`, plus `HF_TOKEN` as a secret if the model is
 private. CPU hardware works with the `-ct2` model; use a GPU Space for accurate mode.
 
@@ -123,7 +161,10 @@ accurate mode (N-best + LLM) multiplies the cost and really needs a GPU. The dev
 | `CLEAR_MODEL` | `openai/whisper-small` | Hub id or local folder; a folder ending in `-ct2` uses faster-whisper |
 | `CLEAR_BACKEND` | `auto` | `transformers` or `faster-whisper` |
 | `CLEAR_LM` | from `clear_config.json`, else `Qwen/Qwen2.5-0.5B` | LLM for accurate mode |
-| `CLEAR_MAX_AUDIO_S` | `600` | longest accepted upload, in seconds |
+| `CLEAR_MAX_AUDIO_S` | `600` | longest accepted audio, in seconds |
+| `CLEAR_MAX_UPLOAD_MB` | `200` | largest accepted upload |
+| `CLEAR_PRELOAD` | `1` | load the model when the server starts (`0`: on the first request) |
+| `CLEAR_HOST`, `CLEAR_PORT` | `127.0.0.1`, `7860` | where `clear-server` listens (`PORT` also works) |
 | `CLEAR_DEVICE` | `cuda`, else `mps`, else `cpu` | force a device |
 
 ## Layout
@@ -138,16 +179,18 @@ clear_asr/
   data.py       MUCS (Kaldi-style) loader, dev split by recording
   train.py      clear-train
   evaluate.py   clear-eval
-  app.py        Gradio UI
+  server.py     clear-server: REST API, job queue, serves web/
+  web/          the app: index.html, app.js, style.css (no build step), PWA manifest, service worker
+  app.py        older Gradio demo (clear-app)
   cli.py        clear-transcribe
 tests/          pytest (fast by default; `pytest -m slow` loads real models)
-scripts/        convert_ct2.sh, push_to_hub.sh
+scripts/        convert_ct2.sh, push_to_hub.sh, CLEAR.command (macOS launcher)
 notebooks/      train_on_colab.ipynb
 ```
 
 ## Tests
 ```bash
-pytest              # fast tests: metrics, audio, VAD, label layout, pipeline, app (about 20 s)
+pytest              # fast tests: metrics, audio, VAD, label layout, pipeline, API, app (about 20 s)
 pytest -m slow      # real whisper-small, GPT-2 rescoring, faster-whisper conversion
 CLEAR_GOLDEN_DIR=golden/ CLEAR_MODEL=<model> pytest -m slow -k golden   # regression gate on your own clips
 ```
@@ -156,4 +199,5 @@ CLEAR_GOLDEN_DIR=golden/ CLEAR_MODEL=<model> pytest -m slow -k golden   # regres
 * Trained on spoken technical tutorials: expect higher error rates on conversational or noisy speech.
 * PromptingWhisper's `<|hi|><|en|>` tag concatenation is not reproduced; TDNN and E2E baselines are not included.
 * T-WER uses a rule-based phonetic key, an approximation of transliteration-aware WER.
-* Uploaded audio is processed in memory; Gradio's temporary copies are deleted after an hour.
+* Uploaded audio is processed in memory and dropped after each job; history lives only in the user's browser.
+* Jobs run one at a time on a single model: fine for a demo or a small team, not for heavy traffic.

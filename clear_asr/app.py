@@ -1,11 +1,11 @@
-"""Gradio demo: upload or record Hindi-English audio, get a transcript, segment timestamps and an .srt file.
+"""Gradio demo (the main app is clear_asr/server.py, `clear-server`): upload or record Hindi-English audio, get a transcript, segment timestamps and an .srt file.
 
 Environment variables:
     CLEAR_MODEL        HF Hub id or local folder (default: openai/whisper-small, i.e. not fine-tuned)
     CLEAR_BACKEND      auto | transformers | faster-whisper
     CLEAR_LM           LLM for "accurate mode" (default: from the model's clear_config.json, else Qwen2.5-0.5B)
     CLEAR_MAX_AUDIO_S  longest accepted audio in seconds (default 600)
-    CLEAR_DEVICE       cuda | cpu (default: cuda if available)
+    CLEAR_DEVICE       cuda | mps | cpu (default: cuda, else mps, else cpu)
     GRADIO_SERVER_NAME / GRADIO_SERVER_PORT are read by Gradio itself.
 """
 from __future__ import annotations

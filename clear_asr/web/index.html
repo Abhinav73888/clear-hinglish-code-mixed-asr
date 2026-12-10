@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CLEAR Transcribe</title>
+  <meta name="description" content="Transcribe Hindi-English code-mixed speech">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn only-mobile" id="historyToggle" aria-label="Show history" title="History">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <a class="brand" href="./" aria-label="CLEAR home">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <span class="brand-name">CLEAR</span>
+      <span class="brand-sub">Hindi–English transcription</span>
+    </a>
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="dot"></span><span class="status-text">Connecting…</span>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="History">
+    <div class="sidebar-head">
+      <button class="btn btn-primary btn-block" id="newBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New transcription
+      </button>
+    </div>
+    <div class="sidebar-title">History <span class="muted small">(this browser only)</span></div>
+    <ul class="history" id="history"></ul>
+    <p class="muted small history-empty" id="historyEmpty">Your transcripts will appear here.</p>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main" id="main">
+    <!-- 1. Input -->
+    <section class="view" id="inputView">
+      <h1>Transcribe speech</h1>
+      <p class="lede">Hindi, English, or both in the same sentence. Upload a recording or record one here.</p>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an audio or video file">
+        <input type="file" id="fileInput" accept="audio/*,video/*,.wav,.mp3,.m4a,.mp4,.webm,.ogg,.flac,.aac,.mov,.mkv" hidden>
+        <svg class="dz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div class="dz-title">Drop an audio or video file</div>
+        <div class="dz-sub">or <span class="link">browse</span> · MP3, WAV, M4A, MP4, WebM · up to <span id="maxMin">10</span> min</div>
+      </div>
+
+      <div class="or"><span>or</span></div>
+
+      <div class="recorder" id="recorder">
+        <button class="rec-btn" id="recBtn" aria-label="Start recording">
+          <span class="rec-inner"></span>
+        </button>
+        <div class="rec-meta">
+          <div class="rec-title" id="recTitle">Record from microphone</div>
+          <div class="rec-time muted" id="recTime">Click the red button to start</div>
+        </div>
+        <canvas class="rec-level" id="recLevel" width="240" height="40" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="selected" id="selected" hidden>
+        <div class="file-chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+          <div class="file-meta">
+            <div class="file-name" id="fileName"></div>
+            <div class="muted small" id="fileInfo"></div>
+          </div>
+          <button class="icon-btn" id="clearFile" aria-label="Remove file" title="Remove">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <audio id="previewAudio" controls preload="metadata"></audio>
+      </div>
+
+      <div class="options">
+        <div class="seg-control" role="radiogroup" aria-label="Mode">
+          <label><input type="radio" name="mode" value="fast" checked><span><b>Fast</b><small>Best for most audio</small></span></label>
+          <label id="accurateLabel"><input type="radio" name="mode" value="accurate"><span><b>Accurate</b><small>LLM rescoring · slower</small></span></label>
+        </div>
+        <details class="advanced">
+          <summary>Advanced</summary>
+          <div class="adv-grid">
+            <label class="field">
+              <span>Beam size <output id="beamsOut">5</output></span>
+              <input type="range" id="beams" min="1" max="8" step="1" value="5">
+              <small class="muted">Higher is more accurate and slower. 1 is fastest.</small>
+            </label>
+            <label class="field">
+              <span>Context prompt</span>
+              <textarea id="prompt" rows="3"></textarea>
+              <small class="muted">Describes the audio to the model. Leave as is unless you know the model was trained with a different one.</small>
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary btn-lg" id="goBtn" disabled>Transcribe</button>
+        <span class="muted small kbd-hint">⌘/Ctrl + Enter</span>
+      </div>
+    </section>
+
+    <!-- 2. Working -->
+    <section class="view" id="workView" hidden>
+      <div class="work-head">
+        <div>
+          <div class="eyebrow" id="workEyebrow">Transcribing</div>
+          <h2 id="workName"></h2>
+        </div>
+        <button class="btn" id="cancelBtn">Cancel</button>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="muted small" id="workMsg">Uploading…</div>
+      <ol class="segments live" id="liveSegments"></ol>
+    </section>
+
+    <!-- 3. Result -->
+    <section class="view" id="resultView" hidden>
+      <div class="result-head">
+        <div class="title-wrap">
+          <input class="title-input" id="resultTitle" aria-label="Title" spellcheck="false">
+          <div class="muted small" id="resultStats"></div>
+        </div>
+        <div class="toolbar">
+          <button class="btn" id="copyBtn" title="Copy transcript">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span>Copy</span>
+          </button>
+          <div class="menu">
+            <button class="btn" id="dlBtn" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg><span>Download</span>
+            </button>
+            <div class="menu-list" id="dlMenu" role="menu" hidden>
+              <button role="menuitem" data-fmt="txt">Text <small>.txt</small></button>
+              <button role="menuitem" data-fmt="srt">Subtitles <small>.srt</small></button>
+              <button role="menuitem" data-fmt="vtt">Web subtitles <small>.vtt</small></button>
+              <button role="menuitem" data-fmt="json">Data <small>.json</small></button>
+            </div>
+          </div>
+          <button class="icon-btn danger" id="deleteBtn" title="Delete from history" aria-label="Delete from history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="notes" id="resultNotes" hidden></div>
+
+      <div class="player" id="player">
+        <button class="play-btn" id="playBtn" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+        </button>
+        <div class="wave-wrap">
+          <canvas id="wave" aria-label="Waveform; click to seek"></canvas>
+        </div>
+        <div class="time muted small" id="time">0:00 / 0:00</div>
+        <audio id="audio" preload="auto"></audio>
+      </div>
+      <p class="muted small" id="noAudio" hidden>Audio is not stored in history, so playback is only available right after transcribing.</p>
+
+      <div class="view-tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="segments">Segments</button>
+        <button role="tab" aria-selected="false" data-tab="text">Plain text</button>
+        <span class="muted small edit-hint">Click any text to correct it. Changes are saved.</span>
+      </div>
+      <ol class="segments" id="segments"></ol>
+      <div class="plain" id="plain" hidden contenteditable="false"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
