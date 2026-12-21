@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLEAR: Hindi-English speech recognition in your browser</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --ink:#1f2328; --muted:#656d76; --line:#d8dee4; --accent:#4f46e5; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --panel:#181b21; --ink:#e6edf3; --muted:#8d96a0; --line:#2b3038; --accent:#8b83ff; --err:#ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; } .sub { color: var(--muted); margin: 0 0 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, label.btn { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.rec { border-color: #d93025; color: #d93025; } button.rec.on { background: #d93025; color: #fff; }
+  input[type=file] { display: none; }
+  #fileName { color: var(--muted); }
+  progress { width: 100%; height: 8px; margin-top: 10px; accent-color: var(--accent); }
+  #status { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+  .seg { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .seg button.t { all: unset; cursor: pointer; color: var(--accent); font: 13px ui-monospace, Menlo, monospace; padding-top: 3px; }
+  .seg[contenteditable], .seg span[contenteditable]:focus { outline: none; }
+  #transcript:empty::before { content: "The transcript will appear here, chunk by chunk."; color: var(--muted); }
+  audio { width: 100%; margin-top: 10px; }
+  .note { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .error { color: var(--err); }
+  table { border-collapse: collapse; font-size: .9rem; margin-top: 6px; } td, th { padding: 3px 10px 3px 0; text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CLEAR: Hindi-English speech recognition</h1>
+  <p class="sub">Whisper-small fine-tuned on MUCS 2021 code-mixed (Hinglish) speech, running <b>entirely in your browser</b>.
+  Your audio never leaves your computer. The model (about 290 MB) is downloaded once and then cached.</p>
+
+  <div class="card">
+    <div class="row">
+      <label class="btn" for="file">Choose audio or video…</label><input id="file" type="file" accept="audio/*,video/*">
+      <button id="rec" class="rec">● Record</button>
+      <button id="sample">Use the sample lecture</button>
+      <span id="fileName"></span>
+    </div>
+    <audio id="player" controls hidden></audio>
+    <div class="row" style="margin-top:12px">
+      <button id="go" class="primary" disabled>Transcribe</button>
+      <button id="cancel" hidden>Cancel</button>
+      <span style="flex:1"></span>
+      <button id="dlTxt" disabled>TXT</button><button id="dlSrt" disabled>SRT</button>
+      <button id="dlVtt" disabled>VTT</button><button id="dlJson" disabled>JSON</button>
+    </div>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <div id="status">Loading the model in the background…</div>
+  </div>
+
+  <div class="card"><div id="transcript"></div></div>
+
+  <div class="card note">
+    <b>About the model.</b> Full fine-tune of <code>openai/whisper-small</code> on the MUCS 2021 Hindi-English subtask
+    (51,271 training utterances). On the 3,136-segment MUCS test set:
+    <table><tr><th>System</th><th>S-WER</th><th>T-WER</th></tr>
+      <tr><td>Whisper-small zero-shot</td><td>143.6</td><td>133.7</td></tr>
+      <tr><td>This model</td><td>37.3</td><td>31.0</td></tr></table>
+    T-WER counts Latin and Devanagari spellings of the same word as equal. The browser build is quantized to 8 bits,
+    cuts long audio at pauses into chunks of at most 20 s, and collapses repeated phrases. Click a timestamp to play from
+    there, and click any text to correct it before downloading. The JSON download can be loaded into
+    <a href="https://abhinav73888.github.io/paperrag-lectureqa/">LectureQA</a> to summarise the lecture and ask questions.
+    <br><br>
+    <a href="https://github.com/Abhinav73888/clear-hinglish-code-mixed-asr">Code</a> ·
+    <a href="https://huggingface.co/Abhi2129/whisper-small-hinglish-mucs-onnx">Browser model</a> ·
+    <a href="https://huggingface.co/Abhi2129/whisper-small-hinglish-mucs-ct2">faster-whisper model</a>
+  </div>
+</main>
+<script type="module" src="demo/app.js"></script>
+</body>
+</html>

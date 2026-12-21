@@ -10,6 +10,14 @@ pinned: false
 
 # CLEAR: Hindi-English code-switched speech recognition
 
+**Try it in your browser (free, nothing to install):** [abhinav73888.github.io/clear-hinglish-code-mixed-asr](https://abhinav73888.github.io/clear-hinglish-code-mixed-asr/).
+The fully fine-tuned model runs client-side with transformers.js (8-bit ONNX,
+[Abhi2129/whisper-small-hinglish-mucs-onnx](https://huggingface.co/Abhi2129/whisper-small-hinglish-mucs-onnx));
+a CTranslate2 build for faster-whisper and the server is at
+[Abhi2129/whisper-small-hinglish-mucs-ct2](https://huggingface.co/Abhi2129/whisper-small-hinglish-mucs-ct2).
+The browser page (`docs/`) splits audio at pauses into chunks of at most 20 s, like `clear_asr/segment.py`; on the
+sample lecture in `docs/demo/` it scores T-WER 28.8.
+
 A replication of *CLEAR: Code-Mixed ASR with LLM-Driven Rescoring* on the MUCS 2021 Hindi-English
 dataset, packaged so it can be trained, evaluated and deployed.
 
