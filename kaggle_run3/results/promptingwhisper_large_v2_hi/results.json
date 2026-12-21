@@ -1,0 +1,18 @@
+{
+  "PromptingWhisper (large-v2, hi)": {
+    "S-WER": 100.0,
+    "P-WER": 100.0,
+    "T-WER": 100.0,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      0,
+      37446,
+      0
+    ],
+    "empty_hyps": 3136,
+    "model": "openai/whisper-large-v2",
+    "language": "hi",
+    "prompt": false
+  }
+}

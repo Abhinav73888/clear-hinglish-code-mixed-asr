@@ -26,15 +26,23 @@ dataset, packaged so it can be trained, evaluated and deployed.
 
 ## Results
 
-Fill in after training (`results/results.json`). MUCS test set, all segments:
+MUCS 2021 Hindi-English test set, all 3,136 segments (37,611 reference words). Kaggle runs 3 and 4; the raw tables
+and logs are in `kaggle_run3/` and `kaggle_run4/`.
 
 | System | S-WER | P-WER | T-WER |
 |---|---|---|---|
-| Whisper ZS (no language tag) | | | |
-| Whisper FT | | | |
-| Whisper FE | | | |
-| Whisper FE + prompt | | | |
-| CLEAR (FE + prompt + rescoring) | | | |
+| Whisper-small zero-shot (no language tag) | 143.59 | 139.47 | 133.73 |
+| PromptingWhisper (large-v2, `hi` tag) | 67.57 | 62.74 | 53.74 |
+| Whisper FE (frozen encoder) | 40.32 | 39.34 | 34.64 |
+| Whisper FE + prompt | 40.78 | 39.49 | 34.72 |
+| CLEAR (FE + prompt + N-best rescoring) | 40.03 | 38.90 | 34.10 |
+| Whisper FT (full fine-tune) | 37.25 | 36.23 | 31.00 |
+| **CLEAR (FT + N-best rescoring)** | **36.67** | **35.80** | **30.61** |
+
+**Finding.** With Qwen2.5-0.5B as the rescoring LM, tuning on the dev set set the LM weight λ and the word bonus γ to 0:
+the "CLEAR" and "LM only" rows are identical, so the small gain over plain decoding comes from beam search, not from
+the LLM. A larger LM or a finer λ grid is the next thing to try. In run 3 PromptingWhisper produced empty output for
+every segment (100% WER); run 4 fixed this.
 
 ## Quick start
 

@@ -72,8 +72,36 @@ def _batches(samples, size):
         yield chunk, [try_load_audio(s["audio_path"], s["start"], s["end"]) for s in chunk]
 
 
+def _free_gpu():
+    try:
+        import gc
+        import torch
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
+def _nbest_safe(asr, lm, audios, n_best):
+    try:
+        return score_nbest(asr, lm, audios, n_best)
+    except Exception as e:                           # e.g. OOM: one by one, an empty N-best only as a last resort
+        print(f"[N-best] batch failed ({e}); retrying one by one")
+        _free_gpu()
+        out = []
+        for a in audios:
+            try:
+                out += score_nbest(asr, lm, [a], n_best)
+            except Exception as e2:
+                print(f"[N-best] segment failed: {e2}")
+                _free_gpu()
+                out.append(NBest([""], [0.0], [0.0], [0]))
+        return out
+
+
 def run_system(name, samples, transcribe_fn, store: ResultStore, batch_size: int = 16):
-    done = store.read(name)
+    done = {u for u, h in store.read(name).items() if h.strip()}   # empty ones (e.g. earlier OOM) are retried
     todo = [s for s in samples if s["utt_id"] not in done]
     if todo:
         print(f"[{name}] transcribing {len(todo)} segments ({len(samples) - len(todo)} cached)")
@@ -85,11 +113,13 @@ def run_system(name, samples, transcribe_fn, store: ResultStore, batch_size: int
                 hyps[i] = h
         except Exception as e:                       # e.g. OOM: retry one by one, never drop a segment
             print(f"[{name}] batch failed ({e}); retrying one by one")
+            _free_gpu()
             for i in ok:
                 try:
                     hyps[i] = transcribe_fn([audios[i]])[0]
                 except Exception as e2:
                     print(f"[{name}] {chunk[i]['utt_id']}: {e2}")
+                    _free_gpu()
         store.append(name, [dict(utt_id=s["utt_id"], ref=s["transcript"], hyp=h) for s, h in zip(chunk, hyps)])
 
 
@@ -104,7 +134,7 @@ def build_nbest(asr, lm, samples, cache_path: Path, n_best: int, batch_size: int
         for chunk, audios in tqdm(_batches(todo, batch_size), total=-(-len(todo) // batch_size),
                                   desc=f"N-best {cache_path.stem}"):
             ok = [i for i, a in enumerate(audios) if a is not None]
-            scored = dict(zip(ok, score_nbest(asr, lm, [audios[i] for i in ok], n_best))) if ok else {}
+            scored = dict(zip(ok, _nbest_safe(asr, lm, [audios[i] for i in ok], n_best))) if ok else {}
             for i, s in enumerate(chunk):
                 nb = scored.get(i, NBest([""], [0.0], [0.0], [0]))
                 cache[s["utt_id"]] = nb

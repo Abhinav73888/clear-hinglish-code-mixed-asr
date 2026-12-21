@@ -9,3 +9,6 @@ models/
 *_ckpt/
 .gradio/
 .DS_Store
+
+# keep the small Kaggle result tables and logs
+!kaggle_run*/results/

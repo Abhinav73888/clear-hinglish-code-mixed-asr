@@ -78,8 +78,8 @@ class WhisperCollator:
 def train(train_samples, dev_samples, out_dir: str, base_model: str = "openai/whisper-small",
           freeze_encoder: bool = True, prompt: Optional[str] = None, lr: float = 1e-5, max_steps: int = 4000,
           batch_size: int = 16, grad_accum: int = 1, warmup_steps: int = 500, eval_steps: int = 500,
-          num_workers: int = 2, seed: int = 42) -> str:
-    from transformers import (Seq2SeqTrainer, Seq2SeqTrainingArguments, WhisperForConditionalGeneration,
+          num_workers: int = 2, seed: int = 42, early_stop: int = 0) -> str:
+    from transformers import (EarlyStoppingCallback, Seq2SeqTrainer, Seq2SeqTrainingArguments, WhisperForConditionalGeneration,
                               WhisperProcessor, set_seed)
 
     set_seed(seed)
@@ -112,18 +112,20 @@ def train(train_samples, dev_samples, out_dir: str, base_model: str = "openai/wh
         label_names=["labels"], seed=seed,
     )
     trainer = Seq2SeqTrainer(model=model, args=args, train_dataset=train_ds, eval_dataset=dev_ds,
-                             data_collator=WhisperCollator(proc.tokenizer.convert_tokens_to_ids("<|endoftext|>")))
+                             data_collator=WhisperCollator(proc.tokenizer.convert_tokens_to_ids("<|endoftext|>")),
+                             callbacks=[EarlyStoppingCallback(early_stop)] if early_stop else None)
     resume = ckpt.exists() and any(ckpt.glob("checkpoint-*"))
     trainer.train(resume_from_checkpoint=True if resume else None)
 
     model.config.use_cache = True
     trainer.save_model(str(out))
     proc.save_pretrained(str(out))
+    proc.feature_extractor.save_pretrained(str(out))   # preprocessor_config.json, needed by CTranslate2
     ModelConfig(language="hi", prompt=prompt, base_model=base_model).save(out)
     (out / "train_config.json").write_text(json.dumps(dict(
         base_model=base_model, freeze_encoder=freeze_encoder, prompt=prompt, lr=lr, max_steps=max_steps,
         effective_batch=batch_size * grad_accum, n_train=len(train_ds), n_dev=len(dev_ds),
-        best_dev_loss=trainer.state.best_metric, seed=seed), indent=2))
+        best_dev_loss=trainer.state.best_metric, steps_done=trainer.state.global_step, seed=seed), indent=2))
     print(f"[train] saved {out} | best dev loss {trainer.state.best_metric}")
     return str(out)
 
@@ -147,12 +149,14 @@ def main(argv=None):
     p.add_argument("--max-dev", type=int, default=300)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--early-stop", type=int, default=0,
+                   help="stop when dev loss has not improved for this many evaluations (0 = never)")
     a = p.parse_args(argv)
 
     tr, dev = split_by_recording(load_split(a.data_root, "train"), a.dev_fraction, a.seed)
     train(subsample(tr, a.max_train, a.seed), subsample(dev, a.max_dev, a.seed), a.out, a.base_model,
           a.freeze_encoder, a.prompt, a.lr, a.max_steps, a.batch_size, a.grad_accum, a.warmup_steps,
-          a.eval_steps, a.workers, a.seed)
+          a.eval_steps, a.workers, a.seed, a.early_stop)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,235 @@
+[{"stream_name":"stderr","time":6.977330818,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.977372003,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.875588229,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.87561422,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.875619039,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.875624212,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.456652215,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.456683053,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.456689626,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.456697619,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.323329108,"data":"mode: full (2 GPUs)\n"}
+,{"stream_name":"stderr","time":15.573940092,"data":"/tmp/ipykernel_23/1869742508.py:717: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":15.574002083,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(\"\".join(CODE.split()))), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stderr","time":15.574008148,"data":"\n"}
+,{"stream_name":"stderr","time":15.574012008,"data":"/tmp/ipykernel_23/1869742508.py:717: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":15.574017153,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(\"\".join(CODE.split()))), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stdout","time":37.934000425,"data":"clear_asr installed\n"}
+,{"stream_name":"stdout","time":38.542613569,"data":"13 jobs, 2 GPU slot(s), stopping at 11.25 h\n"}
+,{"stream_name":"stdout","time":38.542645957,"data":"\u003e 15:16 started data test\n"}
+,{"stream_name":"stdout","time":38.542659135,"data":"\u003e 15:16 started data train\n"}
+,{"stream_name":"stdout","time":98.554021118,"data":"+ 15:17 finished data test (1 min)\n"}
+,{"stream_name":"stdout","time":98.55406861,"data":"\u003e 15:17 started eval ZS on GPU 0\n"}
+,{"stream_name":"stdout","time":98.554075043,"data":"\u003e 15:17 started eval ZS+hi on GPU 1\n"}
+,{"stream_name":"stdout","time":318.559636394,"data":"+ 15:21 finished data train (5 min)\n"}
+,{"stream_name":"stdout","time":638.565906646,"data":"  -- 0.2 h elapsed\n"}
+,{"stream_name":"stdout","time":638.565991956,"data":"  eval ZS [9 min]: Whisper ZS:  10%|█         | 20/196 [08:15\u003c1:12:45, 24.80s/it]\n"}
+,{"stream_name":"stdout","time":638.566001292,"data":"  eval ZS+hi [9 min]: Whisper ZS + hi tag:  10%|▉         | 19/196 [07:56\u003c1:12:09, 24.46s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max\n"}
+,{"stream_name":"stdout","time":1238.577815674,"data":"  -- 0.3 h elapsed\n"}
+,{"stream_name":"stdout","time":1238.577855036,"data":"  eval ZS [19 min]: Whisper ZS:  22%|██▏       | 44/196 [18:06\u003c1:02:13, 24.56s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_toke\n"}
+,{"stream_name":"stdout","time":1238.577861844,"data":"  eval ZS+hi [19 min]: Whisper ZS + hi tag:  22%|██▏       | 44/196 [18:01\u003c1:01:10, 24.15s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max\n"}
+,{"stream_name":"stdout","time":1838.58977989,"data":"  -- 0.5 h elapsed\n"}
+,{"stream_name":"stdout","time":1838.589811213,"data":"  eval ZS [29 min]: Whisper ZS:  35%|███▌      | 69/196 [28:15\u003c49:24, 23.35s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens\n"}
+,{"stream_name":"stdout","time":1838.589817708,"data":"  eval ZS+hi [29 min]: Whisper ZS + hi tag:  35%|███▌      | 69/196 [28:00\u003c48:32, 22.93s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_n\n"}
+,{"stream_name":"stdout","time":2438.600301428,"data":"  -- 0.7 h elapsed\n"}
+,{"stream_name":"stdout","time":2438.600333151,"data":"  eval ZS [39 min]: Whisper ZS:  48%|████▊     | 95/196 [38:14\u003c41:08, 24.44s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens\n"}
+,{"stream_name":"stdout","time":2438.600340519,"data":"  eval ZS+hi [39 min]: Whisper ZS + hi tag:  48%|████▊     | 95/196 [38:03\u003c40:35, 24.12s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_n\n"}
+,{"stream_name":"stdout","time":3038.611522135,"data":"  -- 0.8 h elapsed\n"}
+,{"stream_name":"stdout","time":3038.611552281,"data":"  eval ZS [49 min]: Whisper ZS:  61%|██████    | 120/196 [48:03\u003c31:06, 24.56s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":3038.61156042,"data":"  eval ZS+hi [49 min]: Whisper ZS + hi tag:  61%|██████    | 120/196 [47:56\u003c30:40, 24.21s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_\n"}
+,{"stream_name":"stdout","time":3638.62861776,"data":"  -- 1.0 h elapsed\n"}
+,{"stream_name":"stdout","time":3638.628656223,"data":"  eval ZS [59 min]: Whisper ZS:  74%|███████▍  | 146/196 [58:00\u003c19:20, 23.21s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":3638.628665122,"data":"  eval ZS+hi [59 min]: Whisper ZS + hi tag:  74%|███████▍  | 146/196 [58:09\u003c20:11, 24.23s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_\n"}
+,{"stream_name":"stdout","time":4238.635190188,"data":"  -- 1.2 h elapsed\n"}
+,{"stream_name":"stdout","time":4238.635225578,"data":"  eval ZS [69 min]: Whisper ZS:  87%|████████▋ | 171/196 [1:08:03\u003c10:11, 24.47s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tok\n"}
+,{"stream_name":"stdout","time":4238.635234067,"data":"  eval ZS+hi [69 min]: Whisper ZS + hi tag:  87%|████████▋ | 171/196 [1:08:15\u003c10:06, 24.24s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `ma\n"}
+,{"stream_name":"stdout","time":4838.648031582,"data":"  -- 1.3 h elapsed\n"}
+,{"stream_name":"stdout","time":4838.648074939,"data":"  eval ZS [79 min]: Whisper ZS:  99%|█████████▉| 195/196 [1:18:00\u003c00:24, 24.56s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tok\n"}
+,{"stream_name":"stdout","time":4838.648083178,"data":"  eval ZS+hi [79 min]: Whisper ZS + hi tag:  99%|█████████▉| 195/196 [1:18:04\u003c00:24, 24.30s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `ma\n"}
+,{"stream_name":"stdout","time":4858.644297035,"data":"+ 16:36 finished eval ZS (79 min)\n"}
+,{"stream_name":"stdout","time":4858.644334241,"data":"+ 16:36 finished eval ZS+hi (79 min)\n"}
+,{"stream_name":"stdout","time":4858.644339161,"data":"\u003e 16:36 started train FT on GPU 0\n"}
+,{"stream_name":"stdout","time":4858.644343673,"data":"\u003e 16:36 started train FE on GPU 1\n"}
+,{"stream_name":"stdout","time":5438.669733935,"data":"  -- 1.5 h elapsed\n"}
+,{"stream_name":"stdout","time":5438.669817638,"data":"  train FT [10 min]: 7%|▋         | 299/4000 [09:16\u003c1:54:44,  1.86s/it]\n"}
+,{"stream_name":"stdout","time":5438.669825628,"data":"  train FE [10 min]: 17%|█▋        | 673/4000 [09:17\u003c45:13,  1.23it/s]\n"}
+,{"stream_name":"stdout","time":6038.68724921,"data":"  -- 1.7 h elapsed\n"}
+,{"stream_name":"stdout","time":6038.690609794,"data":"  train FT [20 min]: 15%|█▌        | 614/4000 [19:16\u003c1:43:55,  1.84s/it]\n"}
+,{"stream_name":"stdout","time":6038.69063696,"data":"  train FE [20 min]: 35%|███▌      | 1400/4000 [19:17\u003c35:21,  1.23it/s]\n"}
+,{"stream_name":"stdout","time":6638.722630604,"data":"  -- 1.8 h elapsed\n"}
+,{"stream_name":"stdout","time":6638.722694148,"data":"  train FT [30 min]: 23%|██▎       | 937/4000 [29:16\u003c1:35:02,  1.86s/it]\n"}
+,{"stream_name":"stdout","time":6638.722701182,"data":"  train FE [30 min]: 53%|█████▎    | 2109/4000 [29:17\u003c25:26,  1.24it/s]\n"}
+,{"stream_name":"stdout","time":7238.757324892,"data":"  -- 2.0 h elapsed\n"}
+,{"stream_name":"stdout","time":7238.757384109,"data":"  train FT [40 min]: 31%|███▏      | 1253/4000 [39:17\u003c1:23:58,  1.83s/it]\n"}
+,{"stream_name":"stdout","time":7238.757391748,"data":"  train FE [40 min]: 71%|███████   | 2834/4000 [39:17\u003c15:49,  1.23it/s]\n"}
+,{"stream_name":"stdout","time":7838.787388004,"data":"  -- 2.2 h elapsed\n"}
+,{"stream_name":"stdout","time":7838.787422697,"data":"  train FT [50 min]: 39%|███▉      | 1568/4000 [49:17\u003c1:15:20,  1.86s/it]\n"}
+,{"stream_name":"stdout","time":7838.787429306,"data":"  train FE [50 min]: 89%|████████▊ | 3545/4000 [49:17\u003c06:23,  1.19it/s]\n"}
+,{"stream_name":"stdout","time":8228.835701173,"data":"+ 17:32 finished train FE (56 min)\n"}
+,{"stream_name":"stdout","time":8228.835854549,"data":"\u003e 17:32 started train FE+prompt on GPU 1\n"}
+,{"stream_name":"stdout","time":8438.870006762,"data":"  -- 2.3 h elapsed\n"}
+,{"stream_name":"stdout","time":8438.870060245,"data":"  train FT [60 min]: 47%|████▋     | 1889/4000 [59:16\u003c1:05:46,  1.87s/it]\n"}
+,{"stream_name":"stdout","time":8438.870067202,"data":"  train FE+prompt [4 min]: 5%|▌         | 216/4000 [03:01\u003c51:39,  1.22it/s]\n"}
+,{"stream_name":"stdout","time":9038.892415094,"data":"  -- 2.5 h elapsed\n"}
+,{"stream_name":"stdout","time":9038.892452482,"data":"  train FT [70 min]: 55%|█████▌    | 2204/4000 [1:09:17\u003c55:52,  1.87s/it]\n"}
+,{"stream_name":"stdout","time":9038.892459732,"data":"  train FE+prompt [14 min]: 23%|██▎       | 902/4000 [13:01\u003c44:06,  1.17it/s]\n"}
+,{"stream_name":"stdout","time":9638.910672586,"data":"  -- 2.7 h elapsed\n"}
+,{"stream_name":"stdout","time":9638.910811896,"data":"  train FT [80 min]: 63%|██████▎   | 2517/4000 [1:19:17\u003c46:24,  1.88s/it]\n"}
+,{"stream_name":"stdout","time":9638.910827708,"data":"  train FE+prompt [24 min]: 39%|███▉      | 1571/4000 [23:01\u003c34:11,  1.18it/s]\n"}
+,{"stream_name":"stdout","time":10238.959178614,"data":"  -- 2.8 h elapsed\n"}
+,{"stream_name":"stdout","time":10238.959221395,"data":"  train FT [90 min]: 71%|███████   | 2840/4000 [1:29:16\u003c36:13,  1.87s/it]\n"}
+,{"stream_name":"stdout","time":10238.959229941,"data":"  train FE+prompt [34 min]: 56%|█████▋    | 2255/4000 [33:01\u003c25:20,  1.15it/s]\n"}
+,{"stream_name":"stdout","time":10838.988878057,"data":"  -- 3.0 h elapsed\n"}
+,{"stream_name":"stdout","time":10838.989030981,"data":"  train FT [100 min]: 79%|███████▉  | 3155/4000 [1:39:16\u003c25:54,  1.84s/it]\n"}
+,{"stream_name":"stdout","time":10838.989040873,"data":"  train FE+prompt [44 min]: 74%|███████▎  | 2941/4000 [43:01\u003c14:53,  1.18it/s]\n"}
+,{"stream_name":"stdout","time":11439.025109802,"data":"  -- 3.2 h elapsed\n"}
+,{"stream_name":"stdout","time":11439.025181262,"data":"  train FT [110 min]: 87%|████████▋ | 3478/4000 [1:49:16\u003c16:07,  1.85s/it]\n"}
+,{"stream_name":"stdout","time":11439.025189261,"data":"  train FE+prompt [54 min]: 90%|█████████ | 3610/4000 [53:01\u003c05:27,  1.19it/s]\n"}
+,{"stream_name":"stdout","time":11799.03500823,"data":"+ 18:32 finished train FE+prompt (60 min)\n"}
+,{"stream_name":"stdout","time":11799.03507578,"data":"\u003e 18:32 started eval FE on GPU 1\n"}
+,{"stream_name":"stdout","time":12039.102900735,"data":"  -- 3.3 h elapsed\n"}
+,{"stream_name":"stdout","time":12039.105094425,"data":"  train FT [120 min]: 95%|█████████▍| 3791/4000 [1:59:16\u003c06:30,  1.87s/it]\n"}
+,{"stream_name":"stdout","time":12039.105103522,"data":"  eval FE [4 min]: Whisper FE:   7%|▋         | 13/196 [03:34\u003c1:05:18, 21.42s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_toke\n"}
+,{"stream_name":"stdout","time":12459.110400393,"data":"+ 18:43 finished train FT (127 min)\n"}
+,{"stream_name":"stdout","time":12459.110442267,"data":"\u003e 18:43 started eval FT on GPU 0\n"}
+,{"stream_name":"stdout","time":12639.113132197,"data":"  -- 3.5 h elapsed\n"}
+,{"stream_name":"stdout","time":12639.113171949,"data":"  eval FE [14 min]: Whisper FE:  28%|██▊       | 54/196 [13:39\u003c35:17, 14.92s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens\n"}
+,{"stream_name":"stdout","time":12639.113179064,"data":"  eval FT [3 min]: Whisper FT:   6%|▌         | 11/196 [02:32\u003c54:04, 17.54s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens\n"}
+,{"stream_name":"stdout","time":13239.124155041,"data":"  -- 3.7 h elapsed\n"}
+,{"stream_name":"stdout","time":13239.124193652,"data":"  eval FE [24 min]: Whisper FE:  52%|█████▏    | 101/196 [23:21\u003c12:04,  7.62s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":13239.124202084,"data":"  eval FT [13 min]: Whisper FT:  27%|██▋       | 53/196 [12:31\u003c32:59, 13.85s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens\n"}
+,{"stream_name":"stdout","time":13839.133226414,"data":"  -- 3.8 h elapsed\n"}
+,{"stream_name":"stdout","time":13839.133257212,"data":"  eval FE [34 min]: Whisper FE:  72%|███████▏  | 141/196 [33:21\u003c12:00, 13.10s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":13839.133265082,"data":"  eval FT [23 min]: Whisper FT:  51%|█████     | 99/196 [22:42\u003c12:52,  7.96s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens\n"}
+,{"stream_name":"stdout","time":14439.146101925,"data":"  -- 4.0 h elapsed\n"}
+,{"stream_name":"stdout","time":14439.146161228,"data":"  eval FE [44 min]: Whisper FE:  95%|█████████▍| 186/196 [43:36\u003c02:21, 14.11s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":14439.146169134,"data":"  eval FT [33 min]: Whisper FT:  72%|███████▏  | 141/196 [32:47\u003c12:30, 13.65s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":14569.149948623,"data":"+ 19:18 finished eval FE (46 min)\n"}
+,{"stream_name":"stdout","time":14569.150007087,"data":"\u003e 19:18 started eval FE+prompt on GPU 1\n"}
+,{"stream_name":"stdout","time":15039.15832655,"data":"  -- 4.2 h elapsed\n"}
+,{"stream_name":"stdout","time":15039.158360713,"data":"  eval FT [43 min]: Whisper FT:  94%|█████████▍| 185/196 [42:35\u003c02:32, 13.84s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_token\n"}
+,{"stream_name":"stdout","time":15039.158372666,"data":"  eval FE+prompt [8 min]: Whisper FE + prompt:  16%|█▋        | 32/196 [07:32\u003c28:13, 10.33s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_n\n"}
+,{"stream_name":"stdout","time":15189.162742038,"data":"+ 19:28 finished eval FT (46 min)\n"}
+,{"stream_name":"stdout","time":15189.162779851,"data":"\u003e 19:28 started eval CLEAR on GPU 0\n"}
+,{"stream_name":"stdout","time":15639.171417904,"data":"  -- 4.3 h elapsed\n"}
+,{"stream_name":"stdout","time":15639.171473037,"data":"  eval FE+prompt [18 min]: Whisper FE + prompt:  35%|███▌      | 69/196 [17:38\u003c25:25, 12.01s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_n\n"}
+,{"stream_name":"stdout","time":15639.171482162,"data":"  eval CLEAR [8 min]: N-best nbest_dev_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  51%|█████     | 38/75 [07:02\u003c05:24,  8.77s/it]Both `max_new_tokens` (=225) and `max_lengt\n"}
+,{"stream_name":"stdout","time":16239.182088054,"data":"  -- 4.5 h elapsed\n"}
+,{"stream_name":"stdout","time":16239.182156441,"data":"  eval FE+prompt [28 min]: Whisper FE + prompt:  59%|█████▉    | 116/196 [27:31\u003c23:22, 17.54s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_\n"}
+,{"stream_name":"stdout","time":16239.182164615,"data":"  eval CLEAR [18 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:   2%|▏         | 14/784 [02:29\u003c2:01:59,  9.51s/it]Both `max_new_tokens` (=225) and `max_l\n"}
+,{"stream_name":"stdout","time":16839.19335351,"data":"  -- 4.7 h elapsed\n"}
+,{"stream_name":"stdout","time":16839.193388731,"data":"  eval FE+prompt [38 min]: Whisper FE + prompt:  80%|███████▉  | 156/196 [37:39\u003c13:01, 19.55s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_\n"}
+,{"stream_name":"stdout","time":16839.193397236,"data":"  eval CLEAR [28 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:   7%|▋         | 53/784 [12:35\u003c2:32:25, 12.51s/it]Both `max_new_tokens` (=225) and `max_l\n"}
+,{"stream_name":"stdout","time":17399.20315663,"data":"+ 20:05 finished eval FE+prompt (47 min)\n"}
+,{"stream_name":"stdout","time":17399.20320589,"data":"\u003e 20:05 started eval CLEAR (FT) on GPU 1\n"}
+,{"stream_name":"stdout","time":17439.206021537,"data":"  -- 4.8 h elapsed\n"}
+,{"stream_name":"stdout","time":17439.206081783,"data":"  eval CLEAR [38 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  13%|█▎        | 100/784 [22:31\u003c1:36:47,  8.49s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":17439.206089188,"data":"  eval CLEAR (FT) [1 min]: N-best nbest_dev_whisper_small_ft_qwen_qwen2_5_0_5b:   4%|▍         | 3/75 [00:27\u003c11:59,  9.99s/it]Both `max_new_tokens` (=225) and `max_length`(=448)\n"}
+,{"stream_name":"stdout","time":18039.21661963,"data":"  -- 5.0 h elapsed\n"}
+,{"stream_name":"stdout","time":18039.216651765,"data":"  eval CLEAR [48 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  18%|█▊        | 143/784 [32:28\u003c2:45:19, 15.48s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":18039.216658582,"data":"  eval CLEAR (FT) [11 min]: N-best nbest_dev_whisper_small_ft_qwen_qwen2_5_0_5b:  72%|███████▏  | 54/75 [10:24\u003c03:21,  9.57s/it]Both `max_new_tokens` (=225) and `max_length`(=448\n"}
+,{"stream_name":"stdout","time":18639.225855326,"data":"  -- 5.2 h elapsed\n"}
+,{"stream_name":"stdout","time":18639.225887398,"data":"  eval CLEAR [58 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  24%|██▍       | 192/784 [42:37\u003c1:50:03, 11.15s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":18639.22589407,"data":"  eval CLEAR (FT) [21 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:   4%|▍         | 34/784 [06:29\u003c3:01:58, 14.56s/it]Both `max_new_tokens` (=225) and `max_length`(\n"}
+,{"stream_name":"stdout","time":19239.236211753,"data":"  -- 5.3 h elapsed\n"}
+,{"stream_name":"stdout","time":19239.236243135,"data":"  eval CLEAR [68 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  30%|███       | 237/784 [52:33\u003c1:42:49, 11.28s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":19239.236250023,"data":"  eval CLEAR (FT) [31 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:   9%|▉         | 71/784 [16:17\u003c3:45:24, 18.97s/it]Both `max_new_tokens` (=225) and `max_length`(\n"}
+,{"stream_name":"stdout","time":19839.247140353,"data":"  -- 5.5 h elapsed\n"}
+,{"stream_name":"stdout","time":19839.247195435,"data":"  eval CLEAR [78 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  36%|███▋      | 286/784 [1:02:38\u003c1:31:33, 11.03s/it]Both `max_new_tokens` (=225) and `ma\n"}
+,{"stream_name":"stdout","time":19839.247204321,"data":"  eval CLEAR (FT) [41 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  16%|█▌        | 123/784 [26:23\u003c1:59:46, 10.87s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":20439.259487383,"data":"  -- 5.7 h elapsed\n"}
+,{"stream_name":"stdout","time":20439.259545684,"data":"  eval CLEAR [88 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  44%|████▎     | 342/784 [1:12:36\u003c1:24:55, 11.53s/it]Both `max_new_tokens` (=225) and `ma\n"}
+,{"stream_name":"stdout","time":20439.259554137,"data":"  eval CLEAR (FT) [51 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  22%|██▏       | 170/784 [36:24\u003c2:09:38, 12.67s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":21039.270086896,"data":"  -- 5.8 h elapsed\n"}
+,{"stream_name":"stdout","time":21039.270124951,"data":"  eval CLEAR [98 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  51%|█████     | 401/784 [1:22:37\u003c49:23,  7.74s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":21039.270151509,"data":"  eval CLEAR (FT) [61 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  28%|██▊       | 217/784 [46:24\u003c2:15:46, 14.37s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":21639.282018508,"data":"  -- 6.0 h elapsed\n"}
+,{"stream_name":"stdout","time":21639.282054653,"data":"  eval CLEAR [108 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  57%|█████▋    | 449/784 [1:32:35\u003c52:14,  9.36s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":21639.282072452,"data":"  eval CLEAR (FT) [71 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  33%|███▎      | 259/784 [56:26\u003c2:05:24, 14.33s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":22239.293436394,"data":"  -- 6.2 h elapsed\n"}
+,{"stream_name":"stdout","time":22239.293467384,"data":"  eval CLEAR [118 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  64%|██████▎   | 498/784 [1:42:39\u003c58:41, 12.31s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":22239.293475236,"data":"  eval CLEAR (FT) [81 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  39%|███▉      | 309/784 [1:06:17\u003c1:52:21, 14.19s/it]Both `max_new_tokens` (=225) and `max_lengt\n"}
+,{"stream_name":"stdout","time":22839.307817208,"data":"  -- 6.3 h elapsed\n"}
+,{"stream_name":"stdout","time":22839.30785589,"data":"  eval CLEAR [128 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  69%|██████▉   | 543/784 [1:52:36\u003c45:49, 11.41s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":22839.307863681,"data":"  eval CLEAR (FT) [91 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  46%|████▌     | 362/784 [1:16:30\u003c2:00:30, 17.13s/it]Both `max_new_tokens` (=225) and `max_lengt\n"}
+,{"stream_name":"stdout","time":23439.31794254,"data":"  -- 6.5 h elapsed\n"}
+,{"stream_name":"stdout","time":23439.318032422,"data":"  eval CLEAR [138 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  76%|███████▌  | 597/784 [2:02:39\u003c26:42,  8.57s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":23439.318040948,"data":"  eval CLEAR (FT) [101 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  54%|█████▍    | 422/784 [1:26:28\u003c1:08:09, 11.30s/it]Both `max_new_tokens` (=225) and `max_lengt\n"}
+,{"stream_name":"stdout","time":24039.330050227,"data":"  -- 6.7 h elapsed\n"}
+,{"stream_name":"stdout","time":24039.330081705,"data":"  eval CLEAR [148 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  83%|████████▎ | 653/784 [2:12:37\u003c19:05,  8.74s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":24039.330089614,"data":"  eval CLEAR (FT) [111 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  60%|██████    | 474/784 [1:36:26\u003c44:30,  8.61s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":24639.343515795,"data":"  -- 6.8 h elapsed\n"}
+,{"stream_name":"stdout","time":24639.343577896,"data":"  eval CLEAR [158 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  90%|█████████ | 706/784 [2:22:40\u003c33:12, 25.55s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":24639.343589837,"data":"  eval CLEAR (FT) [121 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  67%|██████▋   | 525/784 [1:46:25\u003c1:21:24, 18.86s/it]Both `max_new_tokens` (=225) and `max_lengt\n"}
+,{"stream_name":"stdout","time":25239.357075895,"data":"  -- 7.0 h elapsed\n"}
+,{"stream_name":"stdout","time":25239.357152535,"data":"  eval CLEAR [168 min]: N-best nbest_test_whisper_small_fe_prompt_qwen_qwen2_5_0_5b:  95%|█████████▌| 746/784 [2:32:28\u003c07:48, 12.32s/it]Both `max_new_tokens` (=225) and `max_\n"}
+,{"stream_name":"stdout","time":25239.35716109,"data":"  eval CLEAR (FT) [131 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  74%|███████▍  | 584/784 [1:56:24\u003c22:04,  6.62s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":25669.369881699,"data":"+ 22:23 finished eval CLEAR (175 min)\n"}
+,{"stream_name":"stdout","time":25669.369945707,"data":"\u003e 22:23 started eval large-v2 on GPU 0\n"}
+,{"stream_name":"stdout","time":25839.371685075,"data":"  -- 7.2 h elapsed\n"}
+,{"stream_name":"stdout","time":25839.371719259,"data":"  eval CLEAR (FT) [141 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  82%|████████▏ | 643/784 [2:06:27\u003c17:58,  7.65s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":25839.371727916,"data":"  eval large-v2 [3 min]: PromptingWhisper (large-v2, hi):   1%|          | 9/784 [01:47\u003c2:31:54, 11.76s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have bee\n"}
+,{"stream_name":"stdout","time":26439.407305374,"data":"  -- 7.3 h elapsed\n"}
+,{"stream_name":"stdout","time":26439.407376754,"data":"  eval CLEAR (FT) [151 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  89%|████████▉ | 701/784 [2:16:22\u003c15:15, 11.03s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":26439.407386693,"data":"  eval large-v2 [13 min]: Both `max_new_tokens` (=225) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation fo\n"}
+,{"stream_name":"stdout","time":27039.419176929,"data":"  -- 7.5 h elapsed\n"}
+,{"stream_name":"stdout","time":27039.419211445,"data":"  eval CLEAR (FT) [161 min]: N-best nbest_test_whisper_small_ft_qwen_qwen2_5_0_5b:  94%|█████████▍| 740/784 [2:26:19\u003c09:03, 12.34s/it]Both `max_new_tokens` (=225) and `max_length`\n"}
+,{"stream_name":"stdout","time":27039.41922002,"data":"  eval large-v2 [23 min]: PromptingWhisper (large-v2, hi):  10%|█         | 82/784 [21:50\u003c3:02:34, 15.60s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have be\n"}
+,{"stream_name":"stdout","time":27569.435534408,"data":"+ 22:55 finished eval CLEAR (FT) (170 min)\n"}
+,{"stream_name":"stdout","time":27639.437398491,"data":"  -- 7.7 h elapsed\n"}
+,{"stream_name":"stdout","time":27639.437436775,"data":"  eval large-v2 [33 min]: PromptingWhisper (large-v2, hi):  17%|█▋        | 130/784 [31:48\u003c2:46:07, 15.24s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":28239.442917281,"data":"  -- 7.8 h elapsed\n"}
+,{"stream_name":"stdout","time":28239.442968447,"data":"  eval large-v2 [43 min]: PromptingWhisper (large-v2, hi):  22%|██▏       | 172/784 [41:47\u003c1:51:28, 10.93s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":28839.450657224,"data":"  -- 8.0 h elapsed\n"}
+,{"stream_name":"stdout","time":28839.450691057,"data":"  eval large-v2 [53 min]: PromptingWhisper (large-v2, hi):  27%|██▋       | 211/784 [51:48\u003c2:08:24, 13.45s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":29439.459395119,"data":"  -- 8.2 h elapsed\n"}
+,{"stream_name":"stdout","time":29439.459431364,"data":"  eval large-v2 [63 min]: PromptingWhisper (large-v2, hi):  32%|███▏      | 249/784 [1:01:49\u003c2:16:38, 15.32s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":30039.468641794,"data":"  -- 8.3 h elapsed\n"}
+,{"stream_name":"stdout","time":30039.468689204,"data":"  eval large-v2 [73 min]: PromptingWhisper (large-v2, hi):  38%|███▊      | 294/784 [1:11:40\u003c1:22:52, 10.15s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":30639.479067846,"data":"  -- 8.5 h elapsed\n"}
+,{"stream_name":"stdout","time":30639.479107386,"data":"  eval large-v2 [83 min]: PromptingWhisper (large-v2, hi):  43%|████▎     | 338/784 [1:21:59\u003c2:39:36, 21.47s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":31239.491167354,"data":"  -- 8.7 h elapsed\n"}
+,{"stream_name":"stdout","time":31239.491231017,"data":"  eval large-v2 [93 min]: PromptingWhisper (large-v2, hi):  48%|████▊     | 378/784 [1:31:54\u003c1:07:42, 10.01s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":31839.502624475,"data":"  -- 8.8 h elapsed\n"}
+,{"stream_name":"stdout","time":31839.502671094,"data":"  eval large-v2 [103 min]: PromptingWhisper (large-v2, hi):  55%|█████▍    | 429/784 [1:41:54\u003c1:27:41, 14.82s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":32439.630099873,"data":"  -- 9.0 h elapsed\n"}
+,{"stream_name":"stdout","time":32439.630135904,"data":"  eval large-v2 [113 min]: PromptingWhisper (large-v2, hi):  61%|██████    | 476/784 [1:51:49\u003c1:23:51, 16.34s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":33039.518517371,"data":"  -- 9.2 h elapsed\n"}
+,{"stream_name":"stdout","time":33039.518554953,"data":"  eval large-v2 [123 min]: PromptingWhisper (large-v2, hi):  67%|██████▋   | 524/784 [2:01:58\u003c1:03:47, 14.72s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have\n"}
+,{"stream_name":"stdout","time":33639.527763404,"data":"  -- 9.3 h elapsed\n"}
+,{"stream_name":"stdout","time":33639.527802229,"data":"  eval large-v2 [133 min]: PromptingWhisper (large-v2, hi):  73%|███████▎  | 572/784 [2:11:52\u003c43:02, 12.18s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":34239.537560345,"data":"  -- 9.5 h elapsed\n"}
+,{"stream_name":"stdout","time":34239.537605441,"data":"  eval large-v2 [143 min]: PromptingWhisper (large-v2, hi):  80%|███████▉  | 626/784 [2:21:47\u003c24:07,  9.16s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":34839.546725506,"data":"  -- 9.7 h elapsed\n"}
+,{"stream_name":"stdout","time":34839.546765285,"data":"  eval large-v2 [153 min]: PromptingWhisper (large-v2, hi):  86%|████████▋ | 678/784 [2:31:58\u003c20:04, 11.36s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":35439.556734779,"data":"  -- 9.8 h elapsed\n"}
+,{"stream_name":"stdout","time":35439.556782607,"data":"  eval large-v2 [163 min]: PromptingWhisper (large-v2, hi):  91%|█████████ | 712/784 [2:41:52\u003c28:33, 23.79s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":36039.565701404,"data":"  -- 10.0 h elapsed\n"}
+,{"stream_name":"stdout","time":36039.565740287,"data":"  eval large-v2 [173 min]: PromptingWhisper (large-v2, hi):  96%|█████████▋| 755/784 [2:51:51\u003c06:42, 13.89s/it]Both `max_new_tokens` (=225) and `max_length`(=448) seem to have b\n"}
+,{"stream_name":"stdout","time":36339.571591654,"data":"+ 01:21 finished eval large-v2 (178 min)\n"}
+,{"stream_name":"stdout","time":36349.368183136,"data":"\n"}
+,{"stream_name":"stdout","time":36349.368217545,"data":"done: 13, failed or skipped: none  |  session time so far 10.09 h (= GPU hours used, if on GPU)\n"}
+,{"stream_name":"stdout","time":36349.883036812,"data":"CLEAR weights: lambda=0.0, gamma=0.0\n"}
+,{"stream_name":"stderr","time":36358.618393567,"data":"\rLoading weights:   0%|          | 0/479 [00:00\u003c?, ?it/s]\rLoading weights:  52%|█████▏    | 251/479 [00:00\u003c00:00, 2508.55it/s]\rLoading weights: 100%|██████████| 479/479 [00:00\u003c00:00, 2563.18it/s]\n"}
+,{"stream_name":"stderr","time":36358.639914585,"data":"\rLoading weights:   0%|          | 0/479 [00:00\u003c?, ?it/s]\rLoading weights:  52%|█████▏    | 251/479 [00:00\u003c00:00, 2508.55it/s]\rLoading weights: 100%|██████████| 479/479 [00:00\u003c00:00, 2563.18it/s]\n"}
+,{"stream_name":"stderr","time":36358.639993519,"data":"\n"}
+,{"stream_name":"stderr","time":36358.64000286,"data":"\rLoading weights:   0%|          | 0/479 [00:00\u003c?, ?it/s]\rLoading weights:  52%|█████▏    | 251/479 [00:00\u003c00:00, 2508.55it/s]\rLoading weights: 100%|██████████| 479/479 [00:00\u003c00:00, 2563.18it/s]\n"}
+,{"stream_name":"stdout","time":36362.815668052,"data":"wrote /kaggle/working/models/whisper_small_fe_prompt-ct2\n"}
+,{"stream_name":"stdout","time":36363.018206912,"data":"wrote /kaggle/working/models/whisper_small_fe_prompt-ct2\n"}
+,{"stream_name":"stdout","time":36471.41336364,"data":"132K\t/kaggle/working/__notebook__.ipynb\n"}
+,{"stream_name":"stdout","time":36471.413391574,"data":"2.2M\t/kaggle/working/logs\n"}
+,{"stream_name":"stdout","time":36471.41339544,"data":"3.0G\t/kaggle/working/models\n"}
+,{"stream_name":"stdout","time":36471.413398408,"data":"12M\t/kaggle/working/results\n"}
+,{"stream_name":"stdout","time":36471.413401521,"data":"203M\t/kaggle/working/whisper_small_fe_prompt-ct2.zip\n"}
+,{"stream_name":"stdout","time":36471.413404547,"data":"743M\t/kaggle/working/whisper_small_fe_prompt.zip\n"}
+,{"stream_name":"stdout","time":36471.413407626,"data":"\n"}
+,{"stream_name":"stdout","time":36471.41341037,"data":"total session time 10.13 h\n"}
+,{"stream_name":"stderr","time":36474.798832053,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":36474.798871561,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":36475.020038598,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":36475.020063834,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":36475.881253443,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":36475.972867422,"data":"[NbConvertApp] Writing 126594 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":36478.518203863,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":36479.360595876,"data":"[NbConvertApp] Writing 457391 bytes to __results__.html\n"}
+]

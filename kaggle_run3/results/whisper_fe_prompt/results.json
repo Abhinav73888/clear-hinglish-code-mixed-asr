@@ -1,0 +1,18 @@
+{
+  "Whisper FE + prompt": {
+    "S-WER": 40.78,
+    "P-WER": 39.49,
+    "T-WER": 34.72,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7962,
+      3172,
+      3655
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe_prompt",
+    "language": "hi",
+    "prompt": true
+  }
+}

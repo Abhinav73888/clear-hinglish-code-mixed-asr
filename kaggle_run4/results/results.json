@@ -1,0 +1,162 @@
+{
+  "CLEAR": {
+    "S-WER": 40.03,
+    "P-WER": 38.9,
+    "T-WER": 34.1,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7879,
+      3215,
+      3473
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe_prompt",
+    "lm": "Qwen/Qwen2.5-0.5B",
+    "lm_weight": 0.0,
+    "word_bonus": 0.0
+  },
+  "CLEAR (LM only)": {
+    "S-WER": 40.03,
+    "P-WER": 38.9,
+    "T-WER": 34.1,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7879,
+      3215,
+      3473
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe_prompt",
+    "lm": "Qwen/Qwen2.5-0.5B"
+  },
+  "CLEAR (FT)": {
+    "S-WER": 36.67,
+    "P-WER": 35.8,
+    "T-WER": 30.61,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7683,
+      2937,
+      2785
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_ft",
+    "lm": "Qwen/Qwen2.5-0.5B",
+    "lm_weight": 0.0,
+    "word_bonus": 0.0
+  },
+  "CLEAR (FT) (LM only)": {
+    "S-WER": 36.67,
+    "P-WER": 35.8,
+    "T-WER": 30.61,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7683,
+      2937,
+      2785
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_ft",
+    "lm": "Qwen/Qwen2.5-0.5B"
+  },
+  "PromptingWhisper (large-v2, hi)": {
+    "S-WER": 67.57,
+    "P-WER": 62.74,
+    "T-WER": 53.74,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      13671,
+      4430,
+      5393
+    ],
+    "empty_hyps": 0,
+    "model": "openai/whisper-large-v2",
+    "language": "hi",
+    "prompt": false
+  },
+  "Whisper FE": {
+    "S-WER": 40.15,
+    "P-WER": 39.16,
+    "T-WER": 34.46,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      8002,
+      3137,
+      3523
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe",
+    "language": "hi",
+    "prompt": false
+  },
+  "Whisper FE + prompt": {
+    "S-WER": 40.91,
+    "P-WER": 39.63,
+    "T-WER": 34.85,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7962,
+      3195,
+      3684
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe_prompt",
+    "language": "hi",
+    "prompt": true
+  },
+  "Whisper FT": {
+    "S-WER": 36.62,
+    "P-WER": 35.74,
+    "T-WER": 30.55,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7723,
+      2892,
+      2768
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_ft",
+    "language": "hi",
+    "prompt": false
+  },
+  "Whisper ZS": {
+    "S-WER": 143.59,
+    "P-WER": 139.47,
+    "T-WER": 133.73,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      21757,
+      4339,
+      26130
+    ],
+    "empty_hyps": 0,
+    "model": "openai/whisper-small",
+    "language": null,
+    "prompt": false
+  },
+  "Whisper ZS + hi tag": {
+    "S-WER": 145.96,
+    "P-WER": 141.43,
+    "T-WER": 135.22,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      21478,
+      4376,
+      27107
+    ],
+    "empty_hyps": 0,
+    "model": "openai/whisper-small",
+    "language": "hi",
+    "prompt": false
+  }
+}

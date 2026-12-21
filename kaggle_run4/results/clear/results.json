@@ -1,0 +1,34 @@
+{
+  "CLEAR": {
+    "S-WER": 40.03,
+    "P-WER": 38.9,
+    "T-WER": 34.1,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7879,
+      3215,
+      3473
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe_prompt",
+    "lm": "Qwen/Qwen2.5-0.5B",
+    "lm_weight": 0.0,
+    "word_bonus": 0.0
+  },
+  "CLEAR (LM only)": {
+    "S-WER": 40.03,
+    "P-WER": 38.9,
+    "T-WER": 34.1,
+    "n_utts": 3136,
+    "n_ref_words": 37611,
+    "S/D/I (P-WER)": [
+      7879,
+      3215,
+      3473
+    ],
+    "empty_hyps": 0,
+    "model": "/kaggle/working/models/whisper_small_fe_prompt",
+    "lm": "Qwen/Qwen2.5-0.5B"
+  }
+}
